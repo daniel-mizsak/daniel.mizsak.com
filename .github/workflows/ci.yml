@@ -17,13 +17,13 @@ jobs:
   prek:
     permissions:
       contents: read
-    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@9fc22b088e89dfacdd25003693d24b209b0d5768 # v2.3.1
+    uses: daniel-mizsak/workflows/.github/workflows/prek.yml@cfe65ee4a6520f79b655bbf4918ddee733056069 # v4.1.0
 
   lint:
     permissions:
       contents: read
       pull-requests: write
-    uses: daniel-mizsak/workflows/.github/workflows/lint.yml@9fc22b088e89dfacdd25003693d24b209b0d5768 # v2.3.1
+    uses: daniel-mizsak/workflows/.github/workflows/lint.yml@cfe65ee4a6520f79b655bbf4918ddee733056069 # v4.1.0
     with:
       megalinter-config: "./.github/linters/.megalinter.yml"
 
@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup hugo
-        uses: peaceiris/actions-hugo@2752ce1d29631191ea3f27c23495fa06139a5b78 # v3.2.1
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: "latest"
 
@@ -48,7 +48,7 @@ jobs:
           hugo build --minify --destination public
 
       - name: Upload documentation artifacts
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           name: site
           path: public
